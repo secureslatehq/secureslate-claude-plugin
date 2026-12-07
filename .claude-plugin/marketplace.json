@@ -1,0 +1,14 @@
+{
+  "name": "secureslate",
+  "owner": {
+    "name": "SecureSlate"
+  },
+  "description": "SecureSlate plugins for Claude Code: compliance tests, evidence and remediation from your SecureSlate account.",
+  "plugins": [
+    {
+      "name": "secureslate",
+      "source": "./",
+      "description": "SecureSlate for Claude and Claude Code: see which compliance tests are failing and why, and fix them with code changes, pull requests and evidence."
+    }
+  ]
+}
