@@ -1,5 +1,6 @@
 {
   "name": "secureslate",
+  "displayName": "SecureSlate",
   "version": "1.0.0",
   "description": "SecureSlate for Claude and Claude Code: see which compliance tests are failing and why, and fix them with code changes, pull requests and evidence.",
   "author": {
@@ -10,6 +11,7 @@
   "repository": "https://github.com/secureslatehq/secureslate-claude-plugin",
   "license": "MIT",
   "privacyPolicyUrl": "https://getsecureslate.com/privacy-policy",
+  "termsOfServiceUrl": "https://getsecureslate.com/terms-of-service",
   "keywords": [
     "secureslate",
     "security",
