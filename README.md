@@ -5,8 +5,6 @@ The official Claude Code plugin for [SecureSlate](https://getsecureslate.com). I
 > [!NOTE]
 > Before connecting, check the following:
 >
-> **Plan:** MCP is included on the SecureSlate Ultra plan. On other plans, contact SecureSlate.
->
 > **MCP turned on:** an Owner or Admin turns on MCP for your organization in SecureSlate under **Settings**, then **MCP**, and chooses which scopes assistants may use.
 >
 > **SecureSlate role:** Owners, Admins, Editors and View-only Admins can connect. Members and Auditors can't. You only ever see and change what your role allows in SecureSlate.
