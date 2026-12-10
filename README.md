@@ -33,6 +33,19 @@ This gives Claude tools to:
 
 Write tools need the matching scope and a role that allows the change, and Claude asks before using them.
 
+### What the write tools can do
+
+Most write tools change records inside your SecureSlate account. Some of them also send email, send tickets to other tools, or change access. In plain words:
+
+- **Send email:** `update_test`, `update_policy` and `update_control` can set a new owner. SecureSlate then emails that person, the same email the app sends.
+- **Send to other tools:** if your organization has connected Jira, ClickUp or Shortcut for tasks, `create_task` can also create the ticket in that tracker. `enrich_vendor` asks SecureSlate's AI to research a vendor. It only saves the result after you approve it.
+- **Change access:** `record_access_decision` records a reviewer's keep, revoke or change-role decision on an account in an access review. `set_access_account_owner` sets who owns an account on a connected platform. Neither tool removes access on the platform itself: you do that on the platform. `update_personnel` changes only a person's name or start date. It can't change roles, sign-in or group membership.
+- **Remove or hide:** no tool deletes a record. `update_control` can remove a control's framework mappings. `update_vulnerability` can ignore or snooze a vulnerability, which takes it out of the active queue until you restore it.
+- **Change compliance status:** `update_test`, `update_policy` and `add_test_evidence` recalculate a test's or policy's status, as the app does. `revise_policy` and `import_policy_document` add a new version of a policy, and the policy then needs approval again. No tool approves a policy: during an import from another platform, `import_policy_document` can only record an approval made there. No tool publishes anything to your Trust Center.
+- **Pay:** no tool makes or changes a payment.
+
+Every change through MCP is recorded in SecureSlate's activity log.
+
 ### Slash commands
 
 | Command | Description |
