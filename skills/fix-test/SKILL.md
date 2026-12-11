@@ -8,7 +8,7 @@ Fix the SecureSlate test given in $ARGUMENTS with a change to this repository. F
 ## Steps
 
 1. **Work out which test.**
-   - A link such as `https://app.getsecureslate.com/tests?id=<id>`: use the `id` value.
+   - A SecureSlate test link: use its `id` value.
    - Something that looks like an ID: use it as is.
    - Words: call `list_tests` with `query` set to them. One match: use it. Several: show them (name, ID, status) and ask which. None: show the top failing tests from `get_failing_tests_by_audit_impact`.
    - Empty: show the top failing tests and ask which to fix.
