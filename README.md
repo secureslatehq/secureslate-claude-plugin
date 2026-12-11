@@ -2,15 +2,6 @@
 
 The official Claude plugin for [SecureSlate](https://getsecureslate.com). It connects Claude to the **[SecureSlate MCP server](https://getsecureslate.com/docs/secureslate-mcp-server)**, so you can see which compliance tests are failing and why, and fix them from your repository with code changes, pull requests and evidence.
 
-> [!NOTE]
-> Before connecting, check the following:
->
-> **MCP turned on:** an Owner or Admin turns on MCP for your organization in SecureSlate under **Settings**, then **MCP**, and chooses which scopes assistants may use.
->
-> **SecureSlate role:** Owners, Admins, Editors and View-only Admins can connect. Members and Auditors can't. You only ever see and change what your role allows in SecureSlate.
-
----
-
 ## Features
 
 ### SecureSlate MCP server
@@ -48,23 +39,13 @@ Every change through MCP is recorded in SecureSlate's activity log.
 | `fix-test` | Find the failing resources in your code, make the smallest fix, open a pull request and record it on the test, asking before each step |
 | `test-remediation` | The rules Claude follows whenever you ask about SecureSlate tests: link to the test, separate the real cause from upkeep such as a missing owner, warn before a change that can break something, and never weaken a security setting to make a test pass |
 
-## Sign-in and access
+## Access
 
-You sign in to SecureSlate with OAuth when you first connect, and approve what Claude will be able to do. Your SecureSlate sign-in is never shared with Claude.
-
-The plugin adds no access of its own. Every call uses your sign-in, so Claude only sees and changes what your role and your organization's approved scopes allow. Owners and Admins can limit or revoke access at any time in **Settings**, then **MCP**, and every change made through MCP is recorded in SecureSlate's activity log.
-
-Code changes stay in your local repository until you approve a pull request.
-
-## Troubleshooting
-
-- **New tools or filters don't show up:** start a new conversation so Claude picks up the latest tool list.
-- **"SecureSlate MCP is part of the Ultra plan":** your organization's plan doesn't include MCP. An Owner or Admin can change the plan, or contact SecureSlate.
-- **The fix-test skill gives steps instead of a pull request:** it opens a pull request only when Claude is working in the repository that manages the failing resources. Elsewhere, such as Claude in the browser, it gives console steps.
+Every call uses the person's own SecureSlate account, so Claude only sees and changes what their SecureSlate role and their organization's approved scopes allow. Members and Auditors have no MCP access. Every change made through MCP is recorded in SecureSlate's activity log, and code changes stay in the repository until the person approves a pull request.
 
 ## Resources
 
-- [SecureSlate MCP server guide](https://getsecureslate.com/docs/secureslate-mcp-server): scopes, access and troubleshooting
+- [SecureSlate MCP server guide](https://getsecureslate.com/docs/secureslate-mcp-server)
 - [SecureSlate](https://getsecureslate.com)
 - [Report an issue](https://github.com/secureslatehq/secureslate-claude-plugin/issues)
 - [Privacy policy](https://getsecureslate.com/privacy-policy)
