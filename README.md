@@ -15,7 +15,7 @@ The official Claude plugin for [SecureSlate](https://getsecureslate.com). It con
 
 ### SecureSlate MCP server
 
-The plugin connects Claude to SecureSlate's hosted MCP server, so there's nothing to run locally. This gives Claude tools to:
+The plugin connects Claude to SecureSlate's hosted MCP server. This gives Claude tools to:
 
 - **Remediate failing tests:** rank failing tests by how many controls and frameworks depend on them, see the failing resources and failed conditions behind each one, and get the steps to fix it
 - **Manage controls and frameworks:** check readiness for SOC 2, ISO 27001, HIPAA, GDPR and more, browse controls and their framework mappings, and see the tests linked to each
@@ -58,13 +58,13 @@ Code changes stay in your local repository until you approve a pull request.
 
 ## Troubleshooting
 
-- **New tools or filters don't show up:** after SecureSlate or the plugin updates, disconnect SecureSlate and connect it again, so Claude reloads the tool list.
-- **"SecureSlate MCP is part of the Ultra plan":** your organization's plan doesn't include MCP. An Owner or Admin can upgrade, or contact SecureSlate.
+- **New tools or filters don't show up:** start a new conversation so Claude picks up the latest tool list.
+- **"SecureSlate MCP is part of the Ultra plan":** your organization's plan doesn't include MCP. An Owner or Admin can change the plan, or contact SecureSlate.
 - **The fix-test skill gives steps instead of a pull request:** it opens a pull request only when Claude is working in the repository that manages the failing resources. Elsewhere, such as Claude in the browser, it gives console steps.
 
 ## Resources
 
-- [SecureSlate MCP server guide](https://getsecureslate.com/docs/secureslate-mcp-server): setup for every assistant, scopes and troubleshooting
+- [SecureSlate MCP server guide](https://getsecureslate.com/docs/secureslate-mcp-server): scopes, access and troubleshooting
 - [SecureSlate](https://getsecureslate.com)
 - [Report an issue](https://github.com/secureslatehq/secureslate-claude-plugin/issues)
 - [Privacy policy](https://getsecureslate.com/privacy-policy)

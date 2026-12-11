@@ -1,7 +1,7 @@
 {
   "name": "secureslate",
   "displayName": "SecureSlate",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "SecureSlate for Claude and Claude Code: see which compliance tests are failing and why, and fix them with code changes, pull requests and evidence.",
   "author": {
     "name": "SecureSlate",
