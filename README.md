@@ -47,9 +47,8 @@ Every call uses the person's own SecureSlate account, so Claude only sees and ch
 
 - [SecureSlate MCP server guide](https://getsecureslate.com/docs/secureslate-mcp-server)
 - [SecureSlate](https://getsecureslate.com)
-- [Report an issue](https://github.com/secureslatehq/secureslate-claude-plugin/issues)
 - [Privacy policy](https://getsecureslate.com/privacy-policy)
 
 ## License
 
-This project is licensed under the terms of the MIT open source license. See the [LICENSE](LICENSE) file for details.
+This project is licensed under the terms of the MIT open source license. See the LICENSE file for details.
