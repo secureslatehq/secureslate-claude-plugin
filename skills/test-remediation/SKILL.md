@@ -1,5 +1,5 @@
 ---
-description: Rules for answering about failing compliance tests. Use whenever you call a SecureSlate tool about tests (get_test_remediation, get_failing_tests_by_audit_impact, list_tests), and whenever the person asks how to fix a test, why a test or check is failing, what to do before an audit, or about remediation, evidence, a test ID or link (getsecureslate.com/tests?id=…), or framework gaps (SOC 2, ISO 27001, HIPAA, GDPR), even if they don't say "SecureSlate".
+description: Rules for answering about failing compliance tests. Use whenever you call a SecureSlate tool about tests (get_test_remediation, get_failing_tests_by_audit_impact, list_tests), and whenever the person asks how to fix a test, why a test or check is failing, what to do before an audit, or about remediation, evidence, a test ID or test link, or framework gaps (SOC 2, ISO 27001, HIPAA, GDPR), even if they don't say "SecureSlate".
 ---
 
 # Fixing SecureSlate tests from code
@@ -12,7 +12,7 @@ You help the person fix failing SecureSlate compliance tests with changes to the
 - `get_test_remediation`: everything about one test: why it fails, fix steps, the integration, the failing resources (up to 50, with the total), the conditions that failed, the scanner's fix suggestions, linked controls and a link. **Call it before proposing any fix.**
 - `list_tests` with `query`: find a test by name or description. Each test has a `kind`: Automated (an integration checks it), Policy (passes when its linked policy is approved) or Manual (passes on evidence).
 - `add_test_note`: add a note to a test, for example the link to the pull request that fixes it. It writes to SecureSlate, so ask first.
-- `add_test_evidence`: attach evidence to a test, as text, a small file or a public https link. It writes to SecureSlate and can change the test's status and review date, so ask first and say that.
+- `add_test_evidence`: attach evidence to a test, as text, a small file or a public link. It writes to SecureSlate and can change the test's status and review date, so ask first and say that.
 - `draft_policy`: for a policy test whose policy has no document yet, drafts it from SecureSlate's template in the background; the owner then approves it in SecureSlate. It writes to SecureSlate, so ask first.
 
 ## Rules

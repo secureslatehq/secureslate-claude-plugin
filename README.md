@@ -1,6 +1,6 @@
-# SecureSlate Plugin for Claude Code
+# SecureSlate Plugin for Claude
 
-The official Claude Code plugin for [SecureSlate](https://getsecureslate.com). It connects Claude to the **[SecureSlate MCP server](https://getsecureslate.com/docs/secureslate-mcp-server)**, so you can see which compliance tests are failing and why, and fix them from your repository with code changes, pull requests and evidence, without leaving your Claude Code session.
+The official Claude plugin for [SecureSlate](https://getsecureslate.com). It connects Claude to the **[SecureSlate MCP server](https://getsecureslate.com/docs/secureslate-mcp-server)**, so you can see which compliance tests are failing and why, and fix them from your repository with code changes, pull requests and evidence.
 
 > [!NOTE]
 > Before connecting, check the following:
@@ -15,13 +15,7 @@ The official Claude Code plugin for [SecureSlate](https://getsecureslate.com). I
 
 ### SecureSlate MCP server
 
-The plugin connects Claude Code to SecureSlate's hosted MCP server. There's nothing to run locally:
-
-```
-https://mcp.getsecureslate.com/mcp
-```
-
-This gives Claude tools to:
+The plugin connects Claude to SecureSlate's hosted MCP server, so there's nothing to run locally. This gives Claude tools to:
 
 - **Remediate failing tests:** rank failing tests by how many controls and frameworks depend on them, see the failing resources and failed conditions behind each one, and get the steps to fix it
 - **Manage controls and frameworks:** check readiness for SOC 2, ISO 27001, HIPAA, GDPR and more, browse controls and their framework mappings, and see the tests linked to each
@@ -46,74 +40,31 @@ Most write tools change records inside your SecureSlate account. Some of them al
 
 Every change through MCP is recorded in SecureSlate's activity log.
 
-### Slash commands
+### Skills
 
-| Command | Description |
+| Skill | Description |
 | --- | --- |
-| `/secureslate:list-tests [framework or integration]` | Show failing tests ordered by how many controls depend on them, grouped by whether you can fix them from this repository |
-| `/secureslate:fix-test <test ID, link or name>` | Find the failing resources in your code, make the smallest fix, open a pull request and record it on the test, asking before each step |
+| `list-tests` | Show failing tests ordered by how many controls depend on them, grouped by whether you can fix them from this repository |
+| `fix-test` | Find the failing resources in your code, make the smallest fix, open a pull request and record it on the test, asking before each step |
+| `test-remediation` | The rules Claude follows whenever you ask about SecureSlate tests: link to the test, separate the real cause from upkeep such as a missing owner, warn before a change that can break something, and never weaken a security setting to make a test pass |
 
-The plugin also brings the rules Claude follows whenever you ask about SecureSlate tests: link to the test, separate the real cause from upkeep such as a missing owner, warn before a change that can break something, and never weaken a security setting to make a test pass.
+## Sign-in and access
 
----
-
-## Installation (Claude Code)
-
-### 1. Add the marketplace
-
-```
-/plugin marketplace add secureslatehq/secureslate-claude-plugin
-```
-
-### 2. Install the plugin
-
-```
-/plugin install secureslate@secureslate
-```
-
-### 3. Reload plugins
-
-```
-/reload-plugins
-```
-
-This loads the plugin and starts the MCP server without restarting Claude Code.
-
-### 4. Authenticate
-
-In Claude Code, run `/mcp` and select **secureslate**. A browser window opens SecureSlate's consent page: check what Claude will be able to do and click **Approve**.
-
-## Claude Desktop and Cowork
-
-Open the plugin settings, add the marketplace `secureslatehq/secureslate-claude-plugin` and install **SecureSlate**. Connect it when prompted and approve the request in SecureSlate.
-
-## Manual setup
-
-Prefer to connect without the plugin? Claude Code, Claude, ChatGPT, Cursor and VS Code can all use the server directly. For Claude Code:
-
-```
-claude mcp add --transport http secureslate https://mcp.getsecureslate.com/mcp
-```
-
-For every assistant, see the [SecureSlate MCP server guide](https://getsecureslate.com/docs/secureslate-mcp-server).
-
-## Authentication and access
-
-All connections use **OAuth** against the MCP server. There are no API keys or tokens to manage, and your SecureSlate password is never shared with Claude.
+You sign in to SecureSlate with OAuth when you first connect, and approve what Claude will be able to do. Your SecureSlate sign-in is never shared with Claude.
 
 The plugin adds no access of its own. Every call uses your sign-in, so Claude only sees and changes what your role and your organization's approved scopes allow. Owners and Admins can limit or revoke access at any time in **Settings**, then **MCP**, and every change made through MCP is recorded in SecureSlate's activity log.
 
-Code changes stay in your local repository until you approve a push or pull request.
+Code changes stay in your local repository until you approve a pull request.
 
 ## Troubleshooting
 
-- **New tools or filters don't show up:** after SecureSlate or the plugin updates, run `/mcp`, disconnect **secureslate** and connect again (or restart Claude Code), so the client reloads the tool list.
+- **New tools or filters don't show up:** after SecureSlate or the plugin updates, disconnect SecureSlate and connect it again, so Claude reloads the tool list.
 - **"SecureSlate MCP is part of the Ultra plan":** your organization's plan doesn't include MCP. An Owner or Admin can upgrade, or contact SecureSlate.
-- **`/secureslate:fix-test` gives steps instead of a pull request:** it opens a pull request only in Claude Code, in the repository that manages the failing resources. Elsewhere, such as Claude in the browser, it gives console or CLI steps.
+- **The fix-test skill gives steps instead of a pull request:** it opens a pull request only when Claude is working in the repository that manages the failing resources. Elsewhere, such as Claude in the browser, it gives console steps.
 
 ## Resources
 
-- [SecureSlate MCP server guide](https://getsecureslate.com/docs/secureslate-mcp-server): setup for Claude, Claude Code, ChatGPT, Cursor and VS Code, scopes and troubleshooting
+- [SecureSlate MCP server guide](https://getsecureslate.com/docs/secureslate-mcp-server): setup for every assistant, scopes and troubleshooting
 - [SecureSlate](https://getsecureslate.com)
 - [Report an issue](https://github.com/secureslatehq/secureslate-claude-plugin/issues)
 - [Privacy policy](https://getsecureslate.com/privacy-policy)
